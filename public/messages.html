@@ -71,16 +71,23 @@
                     const avatarUrl = avatars[index % avatars.length];
                     const div = document.createElement('div');
                     div.className = 'msg-box';
-                    div.innerHTML = `
+                    div.innerHTML = ` 
                         <div class="msg-avatar" style="background-image: url('${avatarUrl}')"></div>
                         <div class="msg-content-area">
                             <div class="msg-author">
                                 <span>${msg.username} <span style="font-weight: normal; color: var(--text-muted); font-size: 14px;">@${msg.username.toLowerCase()}</span></span>
                                 <span class="msg-date">${new Date(msg.created_at).toLocaleString()}</span>
                             </div>
-                            <div class="msg-content">${msg.content}</div>
                         </div>
                     `;
+                    //solution for no 3. Stored Cross-Site Scripting (XSS)
+                    //
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'msg-content';
+                    contentDiv.textContent = msg.content; // escape html automatically
+                    //inilipat dito ang div msg content para hindi magdoble doble
+                    div.querySelector('.msg-content-area').appendChild(contentDiv);
+
                     list.appendChild(div);
                 });
             } catch (error) {
